@@ -1,0 +1,61 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'fs';
+import path from 'path';
+import {defineConfig} from 'vite';
+
+export default defineConfig(() => {
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      // Copies src/assets into dist/ so root-relative URLs like
+      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // in production builds. Do not remove.
+      {
+        name: 'copy-unbundled-src-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
+      },
+    ],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          websiteDesigning: path.resolve(__dirname, 'website-designing.html'),
+          seoServices: path.resolve(__dirname, 'seo-services.html'),
+          about: path.resolve(__dirname, 'about.html'),
+          portfolio: path.resolve(__dirname, 'portfolio.html'),
+          blog: path.resolve(__dirname, 'blog.html'),
+          blogResponsiveDesign: path.resolve(__dirname, 'blog-responsive-website-designing.html'),
+          blogLandingArchitecture: path.resolve(__dirname, 'blog-landing-page-architecture.html'),
+          blogKeywordOnpageSeo: path.resolve(__dirname, 'blog-keyword-research-onpage-seo.html'),
+          blogTechnicalLocalSeo: path.resolve(__dirname, 'blog-technical-local-seo.html'),
+          contact: path.resolve(__dirname, 'contact.html'),
+        },
+      },
+    },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+  };
+});
