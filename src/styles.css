@@ -2486,13 +2486,17 @@ img {
   }
 
   .hero-actions {
-    gap: 12px;
+    gap: 10px;
   }
 
   .btn-hero-primary,
   .btn-hero-secondary {
-    padding: 12px 20px;
-    font-size: 0.92rem;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+
+  .article-hero-img {
+    max-height: 440px;
   }
 
   .trust-item {
@@ -2518,6 +2522,11 @@ img {
 
   .header-inner {
     gap: 12px;
+  }
+
+  .mobile-drawer {
+    max-height: calc(100vh - 85px);
+    max-height: calc(100dvh - 85px);
   }
 
   .brand-lockup {
@@ -2554,7 +2563,10 @@ img {
   }
 
   .hero-visual-img {
-    max-height: 520px;
+    max-height: 440px;
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%);
     mask-image: linear-gradient(to right, transparent 0%, #000000 4%);
   }
@@ -2581,7 +2593,8 @@ img {
   .subpage-hero-grid,
   .featured-service-row,
   .testimonials-top-split,
-  .contact-grid {
+  .contact-grid,
+  .blog-full-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2597,10 +2610,13 @@ img {
   }
 
   .section-photo,
-  .featured-service-media img {
+  .featured-service-media img,
+  .contact-photo,
+  .article-hero-img {
     width: 100%;
     max-width: 100%;
     height: auto;
+    max-height: 360px;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: center 20%;
@@ -2637,6 +2653,11 @@ img {
     height: 44px;
   }
 
+  .video-play-toggle,
+  .video-chapter-btn {
+    min-height: 44px;
+  }
+
   .mobile-sublink {
     min-height: 44px;
   }
@@ -2646,9 +2667,52 @@ img {
     padding-block: 4px;
   }
 
+  .breadcrumb-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer-col ul {
+    gap: 2px;
+  }
+
   .footer-col a {
-    display: inline-block;
-    padding-block: 5px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 6px;
+  }
+}
+
+/* Large Tablet Portrait (900px–1023px, e.g. 912px Surface Pro / iPad Air): 3-col cards fit cleanly without orphans */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .portfolio-grid,
+  .process-grid,
+  .related-posts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Tablet Portrait (640px–899px, e.g. 768px & 820px): Balance 3-card grids to avoid lonely half-row gaps */
+@media (min-width: 640px) and (max-width: 899px) {
+  .related-posts-grid > .blog-card:nth-child(3):last-child,
+  .process-grid > .process-card:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .portfolio-grid:has(> .portfolio-card:nth-child(1):not([hidden])):has(> .portfolio-card:nth-child(2):not([hidden])):has(> .portfolio-card:nth-child(3):not([hidden])) > .portfolio-card:nth-child(3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+
+  .portfolio-grid:has(> .portfolio-card:nth-child(1):not([hidden])):has(> .portfolio-card:nth-child(2):not([hidden])):has(> .portfolio-card:nth-child(3):not([hidden])) > .portfolio-card:nth-child(3) .portfolio-media {
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: 300px;
   }
 }
 
